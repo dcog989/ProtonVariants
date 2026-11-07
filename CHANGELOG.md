@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.6.6 - 2026-11-07
+#### Bug Fixes
+- declare color-scheme so dark-mode scrollbars render dark - (7787fe6) - dcog989
+#### Documentation
+- agents.md refined - (3d35147) - dcog989
+
+- - -
+
 ## v0.6.5 - 2026-10-20
 #### Bug Fixes
 - (**scrape**) authenticate GitHub API requests to avoid rate limits - (48c30ab) - dcog989
