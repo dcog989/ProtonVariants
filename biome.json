@@ -4,14 +4,14 @@
   "files": {
     "ignoreUnknown": true,
     "includes": [
-      "**",
-      "!**/build",
-      "!**/node_modules",
-      "!**/.svelte-kit",
       "**/*.ts",
       "**/*.js",
       "**/*.svelte",
-      "**/*.json"
+      "**/*.json",
+      "!**/*.md",
+      "!**/build",
+      "!**/node_modules",
+      "!**/.svelte-kit"
     ]
   },
   "formatter": {
