@@ -72,7 +72,7 @@ jobs:
       - name: Lint & format check
         run: just check
       - name: Sync SvelteKit
-        run: bunx svelte-kit sync
+        run: just sync
       - name: Save data cache
         uses: actions/cache/save@v6
         with:

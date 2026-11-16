@@ -44,3 +44,7 @@ preview:
 # package.json script: scrape.
 scrape:
     bun run scrape
+
+# Regenerate the SvelteKit types before a check.
+sync:
+    bunx svelte-kit sync
