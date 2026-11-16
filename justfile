@@ -28,3 +28,19 @@ clean:
 # Refresh dependencies to their latest allowed versions.
 update:
     bun run update
+
+# package.json script: bump.
+release:
+    bun run bump
+
+# package.json script: check-releases.
+check-releases:
+    bun run check-releases
+
+# package.json script: preview.
+preview:
+    bun run preview
+
+# package.json script: scrape.
+scrape:
+    bun run scrape
