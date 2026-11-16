@@ -21,12 +21,12 @@
 
 ### Workflow
 
-- Install: `<install-command>`
-- Dev: `<dev-command>`
-- Test: `<test-command>`
-- Lint: `<lint-command>`
-- Format: `<format-command>`
-- Build: `<build-command>`
+- Check: `just check`
+- Dev: `just dev`
+- Lint: `just lint`
+- Format: `just format`
+- Build: `just build`
+- Clean: `just clean`
 
 ### Tools
 

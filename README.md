@@ -36,8 +36,8 @@ The Proton variants are referenced from [CachyOS Gaming Wiki](https://wiki.cachy
 ## Build & Deploy
 
 1. `bun run scrape` — fetch and parse variant READMEs into `src/data`.
-2. `bun run build` — prerender the static site via SvelteKit.
-3. `bun run dev` - run dev server
+2. `just build` — prerender the static site via SvelteKit.
+3. `just dev` - run dev server
 4. A scheduled CI workflow (`cron: "0 0 * * *"`) runs steps 1–2 and publishes the build output.
 
 ## License

@@ -1,0 +1,26 @@
+# Verify the repo: the same checks CI runs.
+default: check
+
+# Full check, the same command CI runs.
+check:
+    bun run check
+
+# Linter alone.
+lint:
+    bunx biome check .
+
+# Rewrite formatting.
+format:
+    bun run format
+
+# Production build.
+build:
+    bun run build
+
+# Hot-reloading dev server.
+dev:
+    bun run dev
+
+# Remove build output and dependencies.
+clean:
+    bun run clean
