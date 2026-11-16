@@ -38,7 +38,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if bun run check-releases | grep -q UPDATE; then
+          if just check-releases | grep -q UPDATE; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -64,7 +64,7 @@ jobs:
       - name: Scrape
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bun run scrape
+        run: just scrape
       - name: Install just
         uses: taiki-e/install-action@v2
         with:

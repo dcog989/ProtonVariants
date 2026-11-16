@@ -3,7 +3,7 @@ pre-commit:
   commands:
     check:
       glob: "*.{ts,js,svelte}"
-      run: bun run check
+      run: just check
       stage_fixed: true
 
 commit-msg:
@@ -15,6 +15,6 @@ pre-push:
   parallel: false
   commands:
     01_scrape:
-      run: bun run scrape
+      run: just scrape
     02_build:
-      run: bun run build
+      run: just build
