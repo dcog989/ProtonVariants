@@ -48,3 +48,7 @@ scrape:
 # Regenerate the SvelteKit types before a check.
 sync:
     bunx svelte-kit sync
+
+# Verify a commit message file, as the commit-msg hook passes it.
+commit-check file:
+    cog verify --file {{file}}
