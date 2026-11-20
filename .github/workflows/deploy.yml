@@ -33,6 +33,9 @@ jobs:
           restore-keys: |
             proton-data-
       - uses: oven-sh/setup-bun@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just
       - name: Check release feeds
         id: releases
         env:
