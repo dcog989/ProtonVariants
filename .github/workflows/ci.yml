@@ -32,6 +32,10 @@ jobs:
           else
             bun install
           fi
+      - name: Scrape
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: just scrape
       - name: Check
         run: just check-release
 
