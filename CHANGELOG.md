@@ -3,6 +3,24 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.6.8 - 2026-11-30
+#### Continuous Integration
+- remove cargo+bun from dependabot - (cfe762a) - dcog989
+- add the scaffold CI, release and build stack - (44ea0cc) - dcog989
+- install just in the release check job - (120cbbf) - dcog989
+#### Miscellaneous Chores
+- (**build**) call just from the git hooks - (f8a7a59) - dcog989
+- (**build**) call just from the git hooks - (c0e4687) - dcog989
+- (**build**) close the remaining raw-command gaps - (c9a4859) - dcog989
+- (**build**) call the just recipes from CI, hooks and docs - (cb30acb) - dcog989
+- (**build**) wrap the remaining dev scripts in just - (29b537a) - dcog989
+- (**build**) add an update recipe - (a5f64a1) - dcog989
+- (**build**) add a justfile for the common dev tasks - (87846c6) - dcog989
+- updates - (62f043c) - dcog989
+- sync with scaffold - (1994234) - dcog989
+
+- - -
+
 ## v0.6.7 - 2026-11-07
 #### Bug Fixes
 - (**ci**) limit Biome to source and JSON files - (55b2f27) - dcog989
