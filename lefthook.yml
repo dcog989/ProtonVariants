@@ -1,20 +1,19 @@
 pre-commit:
   parallel: true
   commands:
-    check:
-      glob: "*.{ts,js,svelte}"
-      run: just check
+    biome:
+      glob: "*.{js,ts,svelte,json,css,html}"
+      run: just format-staged {staged_files}
       stage_fixed: true
+    typos:
+      run: just lint-typos-staged {staged_files}
+
+pre-push:
+  commands:
+    full-check:
+      run: just check
 
 commit-msg:
   commands:
-    cocogitto:
+    cog:
       run: just commit-check {1}
-
-pre-push:
-  parallel: false
-  commands:
-    01_scrape:
-      run: just scrape
-    02_build:
-      run: just build

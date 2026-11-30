@@ -1,13 +1,19 @@
+#:schema https://docs.cocogitto.io/cog-schema.json
+
+branch_whitelist = ["main"]
+from_latest_tag = true
+ignore_merge_commits = true
 tag_prefix = "v"
 
 pre_bump_hooks = [
-  "bun run scrape",
-  "bun run build",
-  "npm version {{version}} --no-git-tag-version --allow-same-version",
+  # Fail before the bump if main diverged; the push hooks would otherwise strand the tag.
+  "if git remote get-url origin >/dev/null 2>&1; then git fetch --quiet origin main && git merge-base --is-ancestor origin/main HEAD; fi",
+  "just check",
+  "./scripts/sync_version.sh {{version}}",
 ]
 
-post_bump_hooks = [
-  "git push",
-  "git push origin {{version_tag}}",
-  "gh release create {{version_tag}} --notes \"$(cog changelog --at {{version_tag}})\"",
-]
+# The tag push runs the Release workflow, which publishes the GitHub release.
+post_bump_hooks = ["git push", "git push origin {{version_tag}}"]
+
+[changelog]
+path = "CHANGELOG.md"

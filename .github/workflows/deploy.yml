@@ -8,9 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: pages
@@ -18,22 +16,26 @@ concurrency:
 
 jobs:
   check-releases:
+    name: Check release feeds
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       changed: ${{ steps.releases.outputs.changed }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Restore data cache
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: data-cache
         with:
           path: src/data/proton.json
           key: proton-data
           restore-keys: |
             proton-data-
-      - uses: oven-sh/setup-bun@v2
-      - uses: taiki-e/install-action@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: just
       - name: Check release feeds
@@ -48,56 +50,62 @@ jobs:
           fi
 
   build:
+    name: Build
     needs: check-releases
     if: always() && (github.event_name != 'schedule' || needs.check-releases.outputs.changed == 'true')
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Restore data cache
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: data-cache
         with:
           path: src/data/proton.json
           key: proton-data
           restore-keys: |
             proton-data-
-      - uses: oven-sh/setup-bun@v2
-      - name: Install
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: just,typos
+      - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Scrape
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: just scrape
-      - name: Install just
-        uses: taiki-e/install-action@v2
-        with:
-          tool: just
-      - name: Lint & format check
-        run: just check
-      - name: Sync SvelteKit
-        run: just sync
       - name: Save data cache
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: src/data/proton.json
           key: proton-data-${{ github.run_id }}
-      - name: Build
+      # The justfile owns the checks and the production build.
+      - name: Check and build
         env:
           BASE_PATH: /proton-variants
-        run: just build
+        run: just check-release
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: build
 
   deploy:
+    name: Deploy
     needs: build
     if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read # checkout needs it
+      pages: write # upload-pages-artifact and deploy-pages publish to Pages
+      id-token: write # deploy-pages mints the OIDC token Pages verifies
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

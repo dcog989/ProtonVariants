@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]*"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    name: Publish release
+    permissions:
+      contents: write # gh release create/upload needs it
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install cocogitto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(gh api repos/cocogitto/cocogitto/releases/latest --jq .tag_name)"
+          curl -fsSL "https://github.com/cocogitto/cocogitto/releases/download/${version}/cocogitto-${version}-x86_64-unknown-linux-musl.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin --strip-components=1 x86_64-unknown-linux-musl/cog
+      - name: Check CHANGELOG.md is committed
+        run: |
+          if ! git cat-file -e "${GITHUB_REF_NAME}:CHANGELOG.md"; then
+            echo "CHANGELOG.md is missing at ${GITHUB_REF_NAME}: run 'cog bump' before tagging" >&2
+            exit 1
+          fi
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: just
+      - name: Generate release notes
+        run: just changelog "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+      - name: Build source archive
+        run: git archive --format=tar.gz --prefix="${GITHUB_REF_NAME}/" -o "source-${GITHUB_REF_NAME}.tar.gz" "$GITHUB_REF_NAME"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "source-${GITHUB_REF_NAME}.tar.gz" \
+            CHANGELOG.md \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --verify-tag
