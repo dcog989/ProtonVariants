@@ -5,15 +5,12 @@ from_latest_tag = true
 ignore_merge_commits = true
 tag_prefix = "v"
 
+# The tag push runs the Release workflow, which publishes the GitHub release.
+post_bump_hooks = ["git push --atomic origin $(git rev-parse --abbrev-ref HEAD) v{{version}}"]
+
+# Fail before tagging when main diverged; skipped until origin exists.
 pre_bump_hooks = [
-  # Fail before the bump if main diverged; the push hooks would otherwise strand the tag.
   "if git remote get-url origin >/dev/null 2>&1; then git fetch --quiet origin main && git merge-base --is-ancestor origin/main HEAD; fi",
   "just check",
   "./scripts/sync_version.sh {{version}}",
 ]
-
-# The tag push runs the Release workflow, which publishes the GitHub release.
-post_bump_hooks = ["git push", "git push origin {{version_tag}}"]
-
-[changelog]
-path = "CHANGELOG.md"
