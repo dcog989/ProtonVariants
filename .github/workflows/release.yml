@@ -24,7 +24,12 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Check the tag matches the project version
-        run: bash scripts/sync_version.sh --check "${GITHUB_REF_NAME#v}"
+        run: |
+          version="$(grep -m1 -oE '"version"[[:space:]]*:[[:space:]]*"[^"]*"' package.json | sed -E 's/.*"([^"]*)"$/\1/')"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "tag ${GITHUB_REF_NAME} does not match the project version v${version}: run 'cog bump'" >&2
+            exit 1
+          fi
       - name: Check CHANGELOG.md is committed
         run: |
           if ! git cat-file -e "${GITHUB_REF_NAME}:CHANGELOG.md"; then
