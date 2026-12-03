@@ -23,24 +23,25 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Install cocogitto
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          version="$(gh api repos/cocogitto/cocogitto/releases/latest --jq .tag_name)"
-          curl -fsSL "https://github.com/cocogitto/cocogitto/releases/download/${version}/cocogitto-${version}-x86_64-unknown-linux-musl.tar.gz" \
-            | sudo tar -xz -C /usr/local/bin --strip-components=1 x86_64-unknown-linux-musl/cog
+      - name: Check the tag matches the project version
+        run: bash scripts/sync_version.sh --check "${GITHUB_REF_NAME#v}"
       - name: Check CHANGELOG.md is committed
         run: |
           if ! git cat-file -e "${GITHUB_REF_NAME}:CHANGELOG.md"; then
             echo "CHANGELOG.md is missing at ${GITHUB_REF_NAME}: run 'cog bump' before tagging" >&2
             exit 1
           fi
-      - uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
-        with:
-          tool: just
       - name: Generate release notes
-        run: just changelog "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+        run: |
+          awk -v tag="$GITHUB_REF_NAME" '
+            index($0, "## " tag " ") == 1 { inside = 1; next }
+            inside && ($0 ~ /^## v/ || $0 == "- - -") { exit }
+            inside { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md" || {
+            echo "CHANGELOG.md has no notes for ${GITHUB_REF_NAME}: run 'cog bump' before tagging" >&2
+            exit 1
+          }
       - name: Build source archive
         run: git archive --format=tar.gz --prefix="${GITHUB_REF_NAME}/" -o "source-${GITHUB_REF_NAME}.tar.gz" "$GITHUB_REF_NAME"
       - name: Publish release
