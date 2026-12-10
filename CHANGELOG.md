@@ -3,6 +3,12 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.6.10 - 2026-12-10
+#### Bug Fixes
+- (**ci**) install the format tools the deploy build checks need - (7febaf2) - dcog989
+
+- - -
+
 ## v0.6.9 - 2026-12-10
 #### Bug Fixes
 - (**ci**) feed grep a complete input in the release check - (13fda04) - dcog989
