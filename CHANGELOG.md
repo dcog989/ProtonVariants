@@ -3,6 +3,28 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.6.9 - 2026-12-10
+#### Bug Fixes
+- (**ci**) feed grep a complete input in the release check - (13fda04) - dcog989
+- (**ci**) scrape variant data before checks - (3341242) - dcog989
+- (**taplo**) match excludes in nested directories - (1348c6a) - dcog989
+#### Build system
+- (**deps**) bump taiki-e/install-action - (4ac2fbf) - dependabot[bot]
+#### Continuous Integration
+- (**release**) check the tag against the manifest - (f018713) - dcog989
+- (**release**) extract notes from CHANGELOG and verify the tag version - (3645455) - dcog989
+- disable setup-go module cache - (4ef4657) - dcog989
+#### Miscellaneous Chores
+- (**cog**) add the cog.toml header - (054f593) - dcog989
+- (**cog**) adopt the minimal cog.toml format - (22dd9ca) - dcog989
+- (**deps**) set dependabot commit prefix - (ddcb917) - dcog989
+- (**template**) exclude .copier-answers.yml from yamlfmt - (ef85556) - dcog989
+- updates - (aeca287) - dcog989
+- sync formatter setup from scaffold - (6bd231f) - dcog989
+- sync .gitignore from scaffold - (a84f937) - dcog989
+
+- - -
+
 ## v0.6.8 - 2026-11-30
 #### Continuous Integration
 - remove cargo+bun from dependabot - (cfe762a) - dcog989
