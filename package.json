@@ -9,32 +9,27 @@
   },
   "scripts": {
     "build": "vite build",
-    "bump": "cog bump --auto",
-    "check": "biome check . && svelte-check --tsconfig ./tsconfig.json",
     "check-releases": "bun run scripts/check-releases.ts",
     "clean": "rm -rf .context node_modules .vitest bun.lock",
     "dev": "vite dev",
-    "format": "biome format --write .",
     "prepare": "svelte-kit sync",
     "preview": "vite preview",
     "scrape": "bun run scripts/scrape.ts",
     "update": "bun update --latest"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/ts-content-mapper": "^0.2.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.11",
-    "lefthook": "^2.3.2",
-    "svelte": "^5.60.2",
-    "svelte-check": "^4.7.9",
+    "@types/node": "^26.6.12",
+    "lefthook": "^2.3.3",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
-    "vite": "^8.4.2"
-  },
-  "overrides": {
-    "typescript": "6.0.3"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }
