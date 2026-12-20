@@ -66,9 +66,10 @@ const filtered = $derived(
     <tbody>
       {#each filtered as o (o.name)}
         <tr
-          class="border-b border-neutral-200 align-top dark:border-neutral-900"
-          class:text-amber-600={o.unique}
-          class:dark:text-amber-400={o.unique}
+          class={[
+            "border-b border-neutral-200 align-top dark:border-neutral-900",
+            o.unique ? "text-amber-600 dark:text-amber-400" : "",
+          ]}
         >
           <td class="py-2 pr-4 font-mono text-sky-600 dark:text-sky-300">
             {o.name}

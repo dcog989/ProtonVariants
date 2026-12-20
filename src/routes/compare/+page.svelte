@@ -67,14 +67,13 @@ function optionFor(variantId: string, name: string) {
     </thead>
     <tbody>
       {#each filteredNames as name (name)}
-        {@const unique = data.uniqueNames.includes(name)}
+        {const unique = $derived(data.uniqueNames.includes(name))}
         <tr class="border-b border-neutral-200 align-top dark:border-neutral-900">
           <td
-            class="py-2 pr-4 font-mono"
-            class:text-neutral-900={!unique}
-            class:dark:text-neutral-100={!unique}
-            class:text-amber-600={unique}
-            class:dark:text-amber-400={unique}
+            class={[
+              "py-2 pr-4 font-mono",
+              unique ? "text-amber-600 dark:text-amber-400" : "text-neutral-900 dark:text-neutral-100",
+            ]}
           >
             <span class="group relative inline-flex items-center gap-0.5">
               {name}
@@ -106,13 +105,12 @@ function optionFor(variantId: string, name: string) {
             </span>
           </td>
           {#each visibleVariants as v (v.id)}
-            {@const opt = optionFor(v.id, name)}
+            {const opt = $derived(optionFor(v.id, name))}
             <td
-              class="py-2 pr-4"
-              class:text-neutral-700={!unique}
-              class:dark:text-neutral-300={!unique}
-              class:text-amber-600={unique}
-              class:dark:text-amber-400={unique}
+              class={[
+                "py-2 pr-4",
+                unique ? "text-amber-600 dark:text-amber-400" : "text-neutral-700 dark:text-neutral-300",
+              ]}
             >
               {#if opt}
                 {opt.type}
@@ -131,8 +129,10 @@ function optionFor(variantId: string, name: string) {
   <h2 class="mb-2 font-semibold text-neutral-900 dark:text-neutral-200">Unique per variant</h2>
   <ul class="space-y-1">
     {#each visibleVariants as v (v.id)}
-      {@const uniques = v.options.filter(
-        (o) => data.uniqueNames.includes(o.name) && (!query || o.name.toLowerCase().includes(query.toLowerCase())),
+      {const uniques = $derived(
+        v.options.filter(
+          (o) => data.uniqueNames.includes(o.name) && (!query || o.name.toLowerCase().includes(query.toLowerCase())),
+        ),
       )}
       <li>
         <span class="font-medium text-neutral-900 dark:text-neutral-200">{displayName(v.id)}:</span>

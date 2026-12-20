@@ -42,7 +42,7 @@ const compareHref = $derived(
 
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {#each data.registry as ref (ref.id)}
-    {@const v = data.variants.find((x) => x.id === ref.id)}
+    {const v = $derived(data.variants.find((x) => x.id === ref.id))}
     <div
       class="relative flex items-start gap-3 rounded-lg border border-neutral-200 bg-neutral-100 p-4 transition hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-600"
     >
@@ -72,7 +72,7 @@ const compareHref = $derived(
           </Tooltip>
         </h3>
         {#if variantOf(ref.id)}
-          {@const vInfo = releaseInfo(ref.id)}
+          {const vInfo = $derived(releaseInfo(ref.id))}
           {#if vInfo.release}
             <p class="mt-1 text-xs text-neutral-400">{vInfo.release}</p>
             {#if vInfo.releaseDate}
