@@ -3,6 +3,18 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.6.11 - 2026-12-20
+#### Bug Fixes
+- (**types**) add ts-content-mapper for TypeScript 7 svelte-check - (f3c3526) - dcog989
+#### Refactoring
+- (**svelte**) migrate deprecated const tags and class directives - (32aae70) - dcog989
+#### Miscellaneous Chores
+- (**deps**) bump taiki-e/install-action - (af314a5) - dependabot[bot]
+- (**deps**) bump actions/setup-go - (2c419d8) - dependabot[bot]
+- updates, TS 7.1 - (2f1f7a6) - dcog989
+
+- - -
+
 ## v0.6.10 - 2026-12-10
 #### Bug Fixes
 - (**ci**) install the format tools the deploy build checks need - (7febaf2) - dcog989
