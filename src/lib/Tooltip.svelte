@@ -14,7 +14,7 @@ let {
 const tooltipId = $props.id();
 </script>
 
-<span class="group relative z-20 inline-flex items-center">
+<span class="group relative inline-flex items-center">
   <button
     type="button"
     aria-label={label}
@@ -26,7 +26,7 @@ const tooltipId = $props.id();
   <span
     id={tooltipId}
     role="tooltip"
-    class="pointer-events-none absolute left-0 top-full z-10 mt-1 hidden w-64 rounded bg-neutral-900 px-2 py-1 text-xs font-normal normal-case text-neutral-100 shadow-lg group-focus-within:block group-hover:block dark:bg-neutral-700"
+    class="pointer-events-none absolute left-0 top-full z-50 mt-1 hidden w-64 rounded bg-neutral-900 px-2 py-1 text-xs font-normal normal-case text-neutral-100 shadow-lg group-focus-within:block group-hover:block dark:bg-neutral-700"
   >
     {text}
   </span>
