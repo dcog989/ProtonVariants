@@ -26,7 +26,6 @@ let { children } = $props();
         </svg>
         Proton Variants</a
       >
-      <div class="flex gap-4 text-sm text-neutral-500 dark:text-neutral-400"></div>
     </nav>
   </header>
   <main class="mx-auto max-w-5xl px-4 py-8">

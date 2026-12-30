@@ -3,7 +3,7 @@ import { resolve } from "$app/paths";
 import { page } from "$app/state";
 </script>
 
-<svelte:head><title>Not found — Proton Variants</title></svelte:head>
+<svelte:head><title>{page.status === 404 ? "Not found" : "Error"} — Proton Variants</title></svelte:head>
 
 <div class="py-16 text-center">
   <h1 class="text-3xl font-bold">{page.status}</h1>

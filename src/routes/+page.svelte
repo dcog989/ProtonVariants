@@ -1,6 +1,5 @@
 <script lang="ts">
 import Tooltip from "#lib/Tooltip.svelte";
-import { VARIANTS } from "#lib/variants.js";
 import { resolve } from "$app/paths";
 
 let { data } = $props();
