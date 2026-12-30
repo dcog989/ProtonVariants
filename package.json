@@ -10,7 +10,7 @@
   "scripts": {
     "build": "vite build",
     "check-releases": "bun run scripts/check-releases.ts",
-    "clean": "rm -rf .context node_modules .vitest bun.lock",
+    "clean": "rm -rf build .svelte-kit node_modules",
     "dev": "vite dev",
     "prepare": "svelte-kit sync",
     "preview": "vite preview",
