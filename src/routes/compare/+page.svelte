@@ -1,6 +1,7 @@
 <script lang="ts">
 import Tooltip from "#lib/Tooltip.svelte";
 import { browser } from "$app/env";
+import { replaceState } from "$app/navigation";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
 
@@ -10,6 +11,7 @@ let query = $state("");
 let queryInput = $state<HTMLInputElement | undefined>();
 let differencesOnly = $state(false);
 let selectedIds = $state<string[] | null>(null);
+let hydrated = $state(false);
 
 function clearQuery() {
   query = "";
@@ -18,8 +20,25 @@ function clearQuery() {
 
 if (browser) {
   $effect(() => {
-    const ids = page.url.searchParams.get("ids")?.split(",").filter(Boolean) ?? null;
-    selectedIds = ids;
+    if (hydrated) return;
+    const params = page.url.searchParams;
+    query = params.get("q") ?? "";
+    differencesOnly = params.get("diff") === "1";
+    selectedIds = params.get("ids")?.split(",").filter(Boolean) ?? null;
+    hydrated = true;
+  });
+
+  $effect(() => {
+    if (!hydrated) return;
+    const params = new URLSearchParams();
+    if (selectedIds !== null) params.set("ids", selectedIds.join(","));
+    if (query) params.set("q", query);
+    if (differencesOnly) params.set("diff", "1");
+    const search = params.toString();
+    const url = `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`;
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== url) {
+      replaceState(url, page.state);
+    }
   });
 }
 
@@ -169,7 +188,7 @@ const filteredNames = $derived(data.allNames.filter(matchesFilters));
     <tbody>
       {#each filteredNames as name (name)}
         {const unique = $derived(data.uniqueNames.includes(name))}
-        <tr class="border-b border-neutral-200 align-top dark:border-neutral-900">
+        <tr id={name} class="border-b border-neutral-200 align-top dark:border-neutral-900">
           <td
             class={[
               "py-2 pr-4 font-mono",
