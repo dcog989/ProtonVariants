@@ -53,6 +53,15 @@ export const VARIANTS: VariantRef[] = [
     readmeUrl: "https://raw.githubusercontent.com/SpookySkeletons/proton-ge-rtsp/HEAD/README.md",
     feedUrl: "https://github.com/SpookySkeletons/proton-ge-rtsp/releases.atom",
   },
+  {
+    id: "wineland",
+    displayName: "Proton Wineland",
+    description:
+      "A Proton fork with native Wayland support, a bundled RADV driver, and upscaler and frame-generation upgrades.",
+    repoUrl: "https://github.com/nanomatters/proton-salkim",
+    readmeUrl: "https://raw.githubusercontent.com/nanomatters/proton-salkim/HEAD/README.md",
+    feedUrl: "https://github.com/nanomatters/proton-salkim/releases.atom",
+  },
 ];
 
 export function getVariant(id: string): VariantRef | undefined {
