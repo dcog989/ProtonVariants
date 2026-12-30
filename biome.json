@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": true },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": true,
     "includes": [
@@ -8,6 +8,8 @@
       "**/*.js",
       "**/*.svelte",
       "**/*.json",
+      "**/*.css",
+      "**/*.html",
       "!**/*.md",
       "!**/build",
       "!**/node_modules",
