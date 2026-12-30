@@ -1,4 +1,5 @@
 <script lang="ts">
+import CopyActions from "#lib/CopyActions.svelte";
 import { formatDate } from "#lib/format.js";
 import Tooltip from "#lib/Tooltip.svelte";
 import { resolve } from "$app/paths";
@@ -81,6 +82,7 @@ const filtered = $derived(
                 </Tooltip>
               </span>
             {/if}
+            <CopyActions name={o.name} />
           </td>
           <td class="py-2 pr-4 text-neutral-500 dark:text-neutral-400">{o.type}</td>
           <td class="py-2 text-neutral-700 dark:text-neutral-300">{o.description}</td>
