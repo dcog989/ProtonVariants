@@ -29,7 +29,7 @@ async function main() {
 
     const { markdown, etag, lastModified, changed } = await fetchReadme(ref.readmeUrl, cached);
 
-    const options = !changed && cached ? cached.options : parseEnvVars(markdown, ref.id);
+    const options = !changed && cached ? cached.options : parseEnvVars(markdown);
     const release = await fetchVariantRelease(ref);
     const releaseChanged =
       release !== undefined &&
@@ -42,9 +42,6 @@ async function main() {
 
     const variant: Variant = {
       id: ref.id,
-      displayName: ref.displayName,
-      repoUrl: ref.repoUrl,
-      readmeUrl: ref.readmeUrl,
       options,
       // Only advance the timestamp when the variant's data actually changes, so
       // it reflects when the data last changed, not when CI last ran.

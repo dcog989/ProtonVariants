@@ -7,7 +7,6 @@ export const VARIANTS: VariantRef[] = [
     description: "Valve’s official Proton, the Steam compatibility layer that lets Windows games run on Linux.",
     repoUrl: "https://github.com/ValveSoftware/Proton",
     readmeUrl: "https://raw.githubusercontent.com/ValveSoftware/Proton/HEAD/README.md",
-    feedUrl: "https://github.com/ValveSoftware/Proton/releases.atom",
     tagsUrl: "https://api.github.com/repos/ValveSoftware/Proton/tags?per_page=100",
   },
   {

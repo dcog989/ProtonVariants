@@ -17,9 +17,9 @@ function loadPrevious(): Variant[] {
 
 // Some README hosts ignore conditional requests, so a 200 does not prove the
 // content changed. Re-parse and compare against what the site would render.
-function optionsChanged(markdown: string, id: string, stored?: Variant): boolean {
+function optionsChanged(markdown: string, stored?: Variant): boolean {
   if (!stored) return true;
-  return JSON.stringify(parseEnvVars(markdown, id)) !== JSON.stringify(stored.options);
+  return JSON.stringify(parseEnvVars(markdown)) !== JSON.stringify(stored.options);
 }
 
 async function main() {
@@ -35,7 +35,7 @@ async function main() {
 
     const tagChanged = release !== undefined && release.tag !== stored?.release;
     const dateChanged = release?.publishedAt !== undefined && release.publishedAt !== stored?.releaseDate;
-    const readmeChanged = readme.changed && optionsChanged(readme.markdown, ref.id, stored);
+    const readmeChanged = readme.changed && optionsChanged(readme.markdown, stored);
 
     if (tagChanged) {
       updated.push(ref.id);

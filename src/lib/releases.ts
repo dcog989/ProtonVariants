@@ -84,7 +84,8 @@ async function fetchCommitDate(commitUrl: string): Promise<string | undefined> {
 }
 
 export function fetchVariantRelease(ref: VariantRef): Promise<ReleaseInfo | undefined> {
-  return ref.tagsUrl ? fetchLatestTagVersion(ref.tagsUrl) : fetchLatestRelease(ref.feedUrl);
+  if (ref.tagsUrl !== undefined) return fetchLatestTagVersion(ref.tagsUrl);
+  return fetchLatestRelease(ref.feedUrl);
 }
 
 function compareVersions(a: number[], b: number[]): number {

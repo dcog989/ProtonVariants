@@ -4,8 +4,6 @@ export interface RuntimeOption {
   name: string;
   description: string;
   type: OptionType;
-  values?: string[];
-  source: string;
 }
 
 export interface RuntimeOptionView extends RuntimeOption {
@@ -14,9 +12,6 @@ export interface RuntimeOptionView extends RuntimeOption {
 
 export interface Variant {
   id: string;
-  displayName: string;
-  repoUrl: string;
-  readmeUrl: string;
   options: RuntimeOption[];
   scrapedAt: string;
   etag?: string;
@@ -25,13 +20,13 @@ export interface Variant {
   releaseDate?: string;
 }
 
-export interface VariantRef {
+interface VariantRefBase {
   id: string;
   displayName: string;
   description: string;
   repoUrl: string;
   readmeUrl: string;
-  feedUrl: string;
-  /** Read the version from git tags instead of the releases feed. */
-  tagsUrl?: string;
 }
+
+/** A variant reads its release from a release feed or from git tags, never both. */
+export type VariantRef = VariantRefBase & ({ feedUrl: string; tagsUrl?: never } | { tagsUrl: string; feedUrl?: never });
