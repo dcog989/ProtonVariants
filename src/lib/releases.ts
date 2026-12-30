@@ -2,7 +2,7 @@ import type { VariantRef } from "./types";
 
 const FETCH_TIMEOUT_MS = 15_000;
 const USER_AGENT = "ProtonVariants/0.1 (+https://github.com/dcog989/ProtonVariants)";
-const PRERELEASE_PATTERN = /(bleeding-edge|experimental|-beta|-alpha|-rc\d)/i;
+const PRERELEASE_PATTERN = /(bleeding-edge|experimental|-nightly|-beta|-alpha|-rc\d)/i;
 const VERSION_TAG_PATTERN = /^proton-(\d+)\.(\d+)-(\d+)([a-z]?)$/;
 // Unauthenticated GitHub API calls share the runner's IP and hit the 60/hour
 // limit, so send the CI token when one is available.
