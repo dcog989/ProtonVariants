@@ -1,4 +1,5 @@
 <script lang="ts">
+import Tooltip from "#lib/Tooltip.svelte";
 import { browser } from "$app/env";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
@@ -75,13 +76,12 @@ function optionFor(variantId: string, name: string) {
               unique ? "text-amber-600 dark:text-amber-400" : "text-neutral-900 dark:text-neutral-100",
             ]}
           >
-            <span class="group relative inline-flex items-center gap-0.5">
-              {name}
-              {#if data.descriptions[name]}
+            {name}
+            {#if data.descriptions[name]}
+              <Tooltip text={data.descriptions[name]} label={`Description for ${name}`}>
                 <span
                   class="cursor-help pl-1 text-neutral-400 hover:text-sky-500 dark:text-neutral-600 dark:hover:text-sky-400"
-                  aria-label={data.descriptions[name]}
-                  role="note"
+                  aria-hidden="true"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -97,12 +97,8 @@ function optionFor(variantId: string, name: string) {
                     />
                   </svg>
                 </span>
-                <span
-                  class="pointer-events-none absolute left-0 top-full z-10 mt-1 hidden w-64 rounded bg-neutral-900 px-2 py-1 text-xs font-normal normal-case text-neutral-100 shadow-lg group-hover:block dark:bg-neutral-700"
-                  >{data.descriptions[name]}</span
-                >
-              {/if}
-            </span>
+              </Tooltip>
+            {/if}
           </td>
           {#each visibleVariants as v (v.id)}
             {const opt = $derived(optionFor(v.id, name))}
