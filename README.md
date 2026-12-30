@@ -1,21 +1,22 @@
 # Proton Variants
 
-Proton is Steam's compatibility layer, produced by Valve Software, which allows you to run Windows games on Linux. There are numerous variants of this base Proton version.
+This app lists numerous variants of *Proton*, the compatibility layer for Valve Software's *Steam*, which enables Windows games to run on Linux.
 
-This web app scrapes the runtime environment variables for each variant of Proton from their respective README files on an 8 hour schedule. It then allows you to compare and explore those environment variables.
+*Proton Variants* scrapes the runtime environment variables from the README file for each variant of Proton on an 8-hour schedule. It then lists those environment variables with their descriptions, and allows interactive comparison.
 
-The Proton variants are referenced from [CachyOS Gaming Wiki](https://wiki.cachyos.org/configuration/gaming/) and [ProtonPlus](https://github.com/Vysp3r/protonplus).
+The Proton variants are compiled from [CachyOS Gaming Wiki](https://wiki.cachyos.org/configuration/gaming/) and [ProtonPlus](https://github.com/Vysp3r/protonplus).
 
 ---
 
 ## Proton Variants
 
-- <https://github.com/ValveSoftware/Proton>
+- <https://dawn.wine/dawn-winery/dwproton>
 - <https://github.com/CachyOS/proton-cachyos>
 - <https://github.com/Etaash-mathamsetty/Proton>
 - <https://github.com/GloriousEggroll/proton-ge-custom>
-- <https://dawn.wine/dawn-winery/dwproton>
+- <https://github.com/nanomatters/proton-salkim>
 - <https://github.com/SpookySkeletons/proton-ge-rtsp>
+- <https://github.com/ValveSoftware/Proton>
 
 ## Features
 
