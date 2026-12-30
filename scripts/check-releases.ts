@@ -1,29 +1,13 @@
-import { readFileSync } from "node:fs";
 import { parseEnvVars } from "../src/lib/parse";
 import { fetchReadme } from "../src/lib/readme";
 import { fetchVariantRelease } from "../src/lib/releases";
-import type { Variant } from "../src/lib/types";
 import { VARIANTS } from "../src/lib/variants";
+import { compareRelease, loadPreviousData, optionsDiffer } from "./changes";
 
 const DATA_FILE = "src/data/proton.json";
 
-function loadPrevious(): Variant[] {
-  try {
-    return JSON.parse(readFileSync(DATA_FILE, "utf8")) as Variant[];
-  } catch {
-    return [];
-  }
-}
-
-// Some README hosts ignore conditional requests, so a 200 does not prove the
-// content changed. Re-parse and compare against what the site would render.
-function optionsChanged(markdown: string, stored?: Variant): boolean {
-  if (!stored) return true;
-  return JSON.stringify(parseEnvVars(markdown)) !== JSON.stringify(stored.options);
-}
-
 async function main() {
-  const previous = loadPrevious();
+  const previous = loadPreviousData(DATA_FILE);
   const prevById = new Map(previous.map((v) => [v.id, v]));
   const updated: string[] = [];
 
@@ -32,10 +16,10 @@ async function main() {
     // A README edit without a release still changes the scraped data, so check
     // both the release tag and the README's conditional-fetch validators.
     const [release, readme] = await Promise.all([fetchVariantRelease(ref), fetchReadme(ref.readmeUrl, stored)]);
+    const options = readme.changed ? parseEnvVars(readme.markdown) : (stored?.options ?? []);
 
-    const tagChanged = release !== undefined && release.tag !== stored?.release;
-    const dateChanged = release?.publishedAt !== undefined && release.publishedAt !== stored?.releaseDate;
-    const readmeChanged = readme.changed && optionsChanged(readme.markdown, stored);
+    const { tagChanged, dateChanged } = compareRelease(release, stored);
+    const readmeChanged = readme.changed && optionsDiffer(options, stored);
 
     if (tagChanged) {
       updated.push(ref.id);

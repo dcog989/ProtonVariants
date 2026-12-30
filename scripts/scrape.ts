@@ -1,24 +1,17 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { parseEnvVars } from "../src/lib/parse";
 import { fetchReadme } from "../src/lib/readme";
 import { fetchVariantRelease } from "../src/lib/releases";
 import type { Variant } from "../src/lib/types";
 import { VARIANTS } from "../src/lib/variants";
+import { compareRelease, loadPreviousData, optionsDiffer } from "./changes";
 
 const DATA_DIR = "src/data";
 const DATA_FILE = `${DATA_DIR}/proton.json`;
 
-function loadPrevious(): Variant[] {
-  try {
-    return JSON.parse(readFileSync(DATA_FILE, "utf8")) as Variant[];
-  } catch {
-    return [];
-  }
-}
-
 async function main() {
   mkdirSync(DATA_DIR, { recursive: true });
-  const previous = await loadPrevious();
+  const previous = loadPreviousData(DATA_FILE);
   const prevById = new Map(previous.map((v) => [v.id, v]));
   const now = new Date().toISOString();
   const results: Variant[] = [];
@@ -30,15 +23,15 @@ async function main() {
     const { markdown, etag, lastModified, changed } = await fetchReadme(ref.readmeUrl, cached);
 
     const options = !changed && cached ? cached.options : parseEnvVars(markdown);
+    if (options.length === 0) {
+      throw new Error(`No runtime options parsed for ${ref.id}: ${ref.readmeUrl}`);
+    }
     const release = await fetchVariantRelease(ref);
-    const releaseChanged =
-      release !== undefined &&
-      (release.tag !== cached?.release ||
-        (release.publishedAt !== undefined && release.publishedAt !== cached?.releaseDate));
+    const { tagChanged, dateChanged } = compareRelease(release, cached);
     // A 200 only means the host served the body; when the host ignores
     // conditional requests, confirm the parsed data actually differs.
-    const optionsChanged = changed && JSON.stringify(options) !== JSON.stringify(cached?.options);
-    const variantChanged = optionsChanged || releaseChanged;
+    const optionsChanged = changed && optionsDiffer(options, cached);
+    const variantChanged = optionsChanged || tagChanged || dateChanged;
 
     const variant: Variant = {
       id: ref.id,
