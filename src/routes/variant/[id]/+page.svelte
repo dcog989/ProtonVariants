@@ -1,5 +1,6 @@
 <script lang="ts">
 import { formatDate } from "#lib/format.js";
+import Tooltip from "#lib/Tooltip.svelte";
 import { resolve } from "$app/paths";
 
 let { data } = $props();
@@ -22,12 +23,6 @@ const filtered = $derived(
   <span class="px-2">→</span>
   <span class="font-bold text-neutral-900 dark:text-neutral-100">{data.ref.displayName}</span>
 </nav>
-<p class="mb-4 text-xs text-neutral-500">
-  {data.options.length}
-  env vars · {data.uniqueCount} unique to this variant · scraped
-  {data.variant?.scrapedAt ? formatDate(data.variant.scrapedAt) : "n/a"}
-</p>
-
 <div class="mb-4 flex flex-wrap items-center gap-3">
   <input
     type="search"
@@ -41,6 +36,12 @@ const filtered = $derived(
     unique only
   </label>
 </div>
+
+<p class="mb-4 text-sm text-neutral-500">
+  {data.options.length}
+  env vars · {data.uniqueCount} unique to this variant · scraped
+  {data.variant?.scrapedAt ? formatDate(data.variant.scrapedAt) : "n/a"}
+</p>
 
 {#if filtered.length === 0}
   <p class="text-sm text-neutral-500">No matching environment variables.</p>
@@ -64,10 +65,21 @@ const filtered = $derived(
           <td class="py-2 pr-4 font-mono text-sky-600 dark:text-sky-300">
             {o.name}
             {#if o.unique}
-              <span
-                class="ml-2 rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"
-                >unique</span
-              >
+              <span class="ml-2 inline-flex align-middle text-amber-600 dark:text-amber-400">
+                <Tooltip text="This variable is unique to this variant." label="Unique to this variant">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="size-3.5"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                    />
+                  </svg>
+                </Tooltip>
+              </span>
             {/if}
           </td>
           <td class="py-2 pr-4 text-neutral-500 dark:text-neutral-400">{o.type}</td>

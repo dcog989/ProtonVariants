@@ -31,8 +31,15 @@ const compareHref = $derived(
 
 <svelte:head><title>Proton Variants</title></svelte:head>
 
+<p class="mb-4 text-sm text-neutral-600 dark:text-neutral-400">
+  Compare different variants of <em>Proton</em>, the compatibility layer for Valve Software's <em>Steam</em> gaming
+  platform, which enables Windows games to run on Linux.
+</p>
+
 <div class="mb-4 flex items-center justify-between gap-4">
-  <p class="text-sm text-neutral-600 dark:text-neutral-400">Click to view or compare the following…</p>
+  <p class="text-sm text-neutral-600 dark:text-neutral-400">
+    Click a card to view its details, or select cards to compare them…
+  </p>
   <button
     type="button"
     onclick={toggleAll}
@@ -48,18 +55,6 @@ const compareHref = $derived(
     <div
       class="relative flex items-start gap-3 rounded-lg border border-neutral-200 bg-neutral-100 p-4 transition hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-600"
     >
-      <input
-        type="checkbox"
-        checked={selected.has(ref.id)}
-        onchange={(e) => {
-          const next = new Set(selected);
-          if (e.currentTarget.checked) next.add(ref.id);
-          else next.delete(ref.id);
-          selected = next;
-        }}
-        class="relative z-10 mt-1"
-        aria-label={`Select ${ref.displayName}`}
-      >
       <div class="min-w-0 flex-1">
         <a href={resolve("/variant/[id]", { id: ref.id })} class="absolute inset-0" aria-label={ref.displayName}>
           <span class="sr-only">{ref.displayName}</span>
@@ -92,6 +87,18 @@ const compareHref = $derived(
           {ref.repoUrl}
         </a>
       </div>
+      <input
+        type="checkbox"
+        checked={selected.has(ref.id)}
+        onchange={(e) => {
+          const next = new Set(selected);
+          if (e.currentTarget.checked) next.add(ref.id);
+          else next.delete(ref.id);
+          selected = next;
+        }}
+        class="relative z-10 mt-1"
+        aria-label={`Select ${ref.displayName}`}
+      >
     </div>
   {/each}
 </div>
@@ -99,33 +106,8 @@ const compareHref = $derived(
 <div class="mt-6">
   <a
     href={compareHref}
-    class="inline-block rounded bg-neutral-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-400"
+    class="inline-block rounded bg-neutral-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-600"
   >
     Compare {selectedIds.length} selected
   </a>
 </div>
-
-<hr class="mt-8 border-neutral-200 dark:border-neutral-800">
-
-<section class="mt-8 space-y-3 text-sm text-neutral-700 dark:text-neutral-300">
-  <h2 class="text-base font-semibold text-neutral-900 dark:text-neutral-100">What is this?</h2>
-  <p>
-    This web app polls the release status of various
-    <Tooltip
-      text="Proton is Steam’s compatibility layer, produced by Valve Software, which allows you to run Windows games on Linux. There are numerous variants of this base Proton version."
-    >
-      <span class="cursor-help text-neutral-900 underline decoration-dotted underline-offset-2 dark:text-neutral-100"
-        >Proton</span
-      >
-    </Tooltip>
-    variants every 8 hours. It then scrapes the runtime environment variables from their respective README files if
-    updates available. It then allows you to compare and explore those environment variables.
-  </p>
-  <p>
-    The Proton variants listed above are referenced from
-    <a href="https://wiki.cachyos.org/configuration/gaming/" class="text-sky-400 hover:underline"
-      >CachyOS Gaming Wiki</a
-    >
-    and <a href="https://github.com/Vysp3r/protonplus" class="text-sky-400 hover:underline">ProtonPlus</a>.
-  </p>
-</section>
