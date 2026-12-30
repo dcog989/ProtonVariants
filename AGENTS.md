@@ -16,7 +16,7 @@
 
 - Build-time scrape: `scripts/scrape.ts` fetches each variant's README, parses runtime options into a normalized schema, and writes `src/data/proton.json`. Fail-fast on fetch/parse errors.
 - Prerender stage: SvelteKit prerenders all public routes from the generated JSON via `adapter-static`. No runtime data fetching.
-- Scheduled CI (`cron: "0 */8 * * *"`) runs scrape + build and publishes the static output.
+- Scheduled CI (`cron: "0 */12 * * *"`) runs scrape + build and publishes the static output.
 - Routes: `/` (variant list + about info), `/variant/[id]` (option table with client-side filter/search), `/compare` (cross-variant comparison).
 
 ### Key Files

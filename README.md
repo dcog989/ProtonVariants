@@ -2,7 +2,7 @@
 
 This app lists numerous variants of *Proton*, the compatibility layer for Valve Software's *Steam* gaming platform, which enables Windows games to run on Linux.
 
-*Proton Variants* scrapes the runtime environment variables from the README file for each variant of Proton on an 8-hour schedule. It then lists those environment variables with their descriptions, and allows interactive comparison.
+*Proton Variants* scrapes the runtime environment variables from the README file for each variant of Proton on a 12-hour schedule. It then lists those environment variables with their descriptions, and allows interactive comparison.
 
 The Proton variants are compiled from [CachyOS Gaming Wiki](https://wiki.cachyos.org/configuration/gaming/) and [ProtonPlus](https://github.com/Vysp3r/protonplus).
 
