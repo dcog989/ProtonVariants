@@ -23,6 +23,13 @@ const visibleVariants = $derived.by(() => {
   return data.variants.filter((v) => ids.includes(v.id));
 });
 
+const selectedVariantIds = $derived(new Set(visibleVariants.map((v) => v.id)));
+
+function toggleVariant(id: string, checked: boolean) {
+  const current = selectedIds ?? data.variants.map((v) => v.id);
+  selectedIds = checked ? [...new Set([...current, id])] : current.filter((selected) => selected !== id);
+}
+
 const variantById = $derived(new Map(visibleVariants.map((v) => [v.id, v])));
 const displayName = (id: string) => data.registry.find((r) => r.id === id)?.displayName ?? id;
 
@@ -60,6 +67,23 @@ const filteredNames = $derived(data.allNames.filter(matchesFilters));
   <span class="px-2">→</span>
   <span class="font-bold text-neutral-900 dark:text-neutral-100">Compare</span>
 </nav>
+
+<fieldset class="mb-4">
+  <legend class="mb-2 text-sm font-medium text-neutral-700 dark:text-neutral-300">Variants</legend>
+  <div class="flex flex-wrap gap-x-4 gap-y-2">
+    {#each data.registry as ref (ref.id)}
+      <label class="flex items-center gap-1.5 text-sm text-neutral-700 dark:text-neutral-300">
+        <input
+          type="checkbox"
+          checked={selectedVariantIds.has(ref.id)}
+          onchange={(e) => toggleVariant(ref.id, e.currentTarget.checked)}
+        >
+        {ref.displayName}
+      </label>
+    {/each}
+  </div>
+</fieldset>
+
 <div class="mb-4 flex flex-wrap items-center gap-4">
   <input
     type="search"
