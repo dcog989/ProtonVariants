@@ -7,6 +7,7 @@ import { page } from "$app/state";
 let { data } = $props();
 
 let query = $state("");
+let differencesOnly = $state(false);
 let selectedIds = $state<string[] | null>(null);
 
 if (browser) {
@@ -27,15 +28,29 @@ const displayName = (id: string) => data.registry.find((r) => r.id === id)?.disp
 
 const visibleNames = $derived(new Set(visibleVariants.flatMap((v) => v.options.map((o) => o.name))));
 
-const filteredNames = $derived(
-  data.allNames.filter(
-    (name) => visibleNames.has(name) && (!query || name.toLowerCase().includes(query.toLowerCase())),
-  ),
-);
-
 function optionFor(variantId: string, name: string) {
   return variantById.get(variantId)?.options.find((o) => o.name === name);
 }
+
+function isDifferentAcrossVariants(name: string): boolean {
+  const [firstId, ...restIds] = visibleVariants.map((v) => v.id);
+  if (firstId === undefined) return false;
+  const first = optionFor(firstId, name);
+  return restIds.some((id) => {
+    const opt = optionFor(id, name);
+    if (!first || !opt) return first !== opt;
+    return opt.type !== first.type || opt.description !== first.description;
+  });
+}
+
+function matchesFilters(name: string): boolean {
+  if (!visibleNames.has(name)) return false;
+  if (query && !name.toLowerCase().includes(query.toLowerCase())) return false;
+  if (differencesOnly && !isDifferentAcrossVariants(name)) return false;
+  return true;
+}
+
+const filteredNames = $derived(data.allNames.filter(matchesFilters));
 </script>
 
 <svelte:head><title>Compare — Proton Variants</title></svelte:head>
@@ -45,7 +60,7 @@ function optionFor(variantId: string, name: string) {
   <span class="px-2">→</span>
   <span class="font-bold text-neutral-900 dark:text-neutral-100">Compare</span>
 </nav>
-<div class="mb-4 flex items-center gap-4">
+<div class="mb-4 flex flex-wrap items-center gap-4">
   <input
     type="search"
     bind:value={query}
@@ -53,6 +68,32 @@ function optionFor(variantId: string, name: string) {
     aria-label="Filter variables by name"
     class="w-72 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-sky-500 dark:border-neutral-700 dark:bg-neutral-900"
   >
+  <div class="flex items-center gap-1.5">
+    <label class="flex items-center gap-1.5 text-sm text-neutral-700 dark:text-neutral-300">
+      <input type="checkbox" bind:checked={differencesOnly}>
+      differences only
+    </label>
+    <Tooltip text="Show only variables that differ across the selected variants." label="About differences only">
+      <span
+        class="inline-flex cursor-help text-neutral-400 hover:text-sky-500 dark:text-neutral-600 dark:hover:text-sky-400"
+        aria-hidden="true"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          class="size-4"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM7.25 5.25a.75.75 0 0 0 1.5 0 .75.75 0 0 0-1.5 0ZM8 7a.75.75 0 0 1 .75.75v3a.75.75 0 0 1-1.5 0v-3A.75.75 0 0 1 8 7Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </span>
+    </Tooltip>
+  </div>
   <p class="text-sm text-neutral-600 dark:text-neutral-400">{filteredNames.length} environment variables listed</p>
 </div>
 
@@ -130,11 +171,7 @@ function optionFor(variantId: string, name: string) {
   <h2 class="mb-2 font-semibold text-neutral-900 dark:text-neutral-200">Unique per variant</h2>
   <ul class="space-y-1">
     {#each visibleVariants as v (v.id)}
-      {const uniques = $derived(
-        v.options.filter(
-          (o) => data.uniqueNames.includes(o.name) && (!query || o.name.toLowerCase().includes(query.toLowerCase())),
-        ),
-      )}
+      {const uniques = $derived(v.options.filter((o) => data.uniqueNames.includes(o.name) && matchesFilters(o.name)))}
       <li>
         <span class="font-medium text-neutral-900 dark:text-neutral-200">{displayName(v.id)}:</span>
         {#if uniques.length}
