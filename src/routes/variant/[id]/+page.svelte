@@ -1,21 +1,10 @@
 <script lang="ts">
+import { formatDate } from "#lib/format.js";
 import { resolve } from "$app/paths";
 
 let { data } = $props();
 let query = $state("");
 let uniqueOnly = $state(false);
-
-const formatDate = (iso: string) => {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime())
-    ? iso
-    : d.toLocaleDateString("en-GB", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        timeZone: "UTC",
-      });
-};
 
 const filtered = $derived(
   data.options.filter((o) => {
@@ -44,6 +33,7 @@ const filtered = $derived(
     type="search"
     bind:value={query}
     placeholder="Filter by name or description…"
+    aria-label="Filter options by name or description"
     class="w-64 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-sky-500 dark:border-neutral-700 dark:bg-neutral-900"
   >
   <label class="flex items-center gap-1.5 text-sm text-neutral-700 dark:text-neutral-300">

@@ -1,4 +1,5 @@
 <script lang="ts">
+import { formatDate } from "#lib/format.js";
 import Tooltip from "#lib/Tooltip.svelte";
 import { resolve } from "$app/paths";
 
@@ -9,18 +10,6 @@ const variantOf = (id: string) => data.variants.find((x) => x.id === id);
 const releaseInfo = (id: string) => {
   const v = variantOf(id);
   return { release: v?.release, releaseDate: v?.releaseDate };
-};
-
-const formatDate = (iso: string) => {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime())
-    ? iso
-    : d.toLocaleDateString("en-GB", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        timeZone: "UTC",
-      });
 };
 
 function initialSelected() {
