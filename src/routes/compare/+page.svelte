@@ -7,8 +7,14 @@ import { page } from "$app/state";
 let { data } = $props();
 
 let query = $state("");
+let queryInput = $state<HTMLInputElement | undefined>();
 let differencesOnly = $state(false);
 let selectedIds = $state<string[] | null>(null);
+
+function clearQuery() {
+  query = "";
+  queryInput?.focus();
+}
 
 if (browser) {
   $effect(() => {
@@ -85,13 +91,37 @@ const filteredNames = $derived(data.allNames.filter(matchesFilters));
 </fieldset>
 
 <div class="mb-4 flex flex-wrap items-center gap-4">
-  <input
-    type="search"
-    bind:value={query}
-    placeholder="Filter by variable name…"
-    aria-label="Filter variables by name"
-    class="w-72 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-sky-500 dark:border-neutral-700 dark:bg-neutral-900"
-  >
+  <div class="relative w-72">
+    <input
+      type="search"
+      bind:value={query}
+      bind:this={queryInput}
+      placeholder="Filter by variable name…"
+      aria-label="Filter variables by name"
+      class="w-full rounded border border-neutral-300 bg-white px-3 py-1.5 pr-8 text-sm outline-none focus:border-sky-500 dark:border-neutral-700 dark:bg-neutral-900 [&::-webkit-search-cancel-button]:appearance-none"
+    >
+    {#if query}
+      <button
+        type="button"
+        onclick={clearQuery}
+        aria-label="Clear filter"
+        title="Clear filter"
+        class="absolute right-1 top-1/2 -translate-y-1/2 rounded p-1 text-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 hover:text-neutral-700 dark:text-neutral-500 dark:hover:text-neutral-300"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          class="size-4"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"
+          />
+        </svg>
+      </button>
+    {/if}
+  </div>
   <div class="flex items-center gap-1.5">
     <label class="flex items-center gap-1.5 text-sm text-neutral-700 dark:text-neutral-300">
       <input type="checkbox" bind:checked={differencesOnly}>
