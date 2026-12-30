@@ -3,6 +3,41 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.7.0 - 2026-12-30
+#### Features
+- (**compare**) persist filters in URL and add variable anchors - (1b17e31) - dcog989
+- (**compare**) add variant selector for columns - (25f7dc2) - dcog989
+- (**compare**) add differences-only filter toggle - (6b6fa1e) - dcog989
+- (**home**) add global environment variable search - (02245e2) - dcog989
+- (**ui**) polish home and variant pages - (cb06ac1) - dcog989
+- (**variant**) add variable copy actions - (aec0c7f) - dcog989
+- add select all toggle to main page - (4d6da72) - dcog989
+- add Proton Wineland variant - (d2e76c6) - dcog989
+#### Bug Fixes
+- (**ci**) pin tool versions - (c8c0e4f) - dcog989
+- (**compare**) show filtered variable count beside filter box - (913c4bc) - dcog989
+- (**deploy**) fail on release check errors and gate cache save - (dfbabf8) - dcog989
+- keep tooltip panels above later triggers - (11298f2) - dcog989
+- keep tooltip panels above later triggers - (a66d8c8) - dcog989
+- apply Biome to ignored, CSS and HTML files - (d8c4754) - dcog989
+- wire tests and tighten check gates - (fb0b224) - dcog989
+- clean only build output and dependencies - (d1f5514) - dcog989
+- label variant search and share date formatter - (c192247) - dcog989
+- filter compare rows to selected variants - (2e6e985) - dcog989
+- label errors by status and drop dead shell markup - (bd57b30) - dcog989
+- make tooltips accessible from keyboard and screen readers - (04cc24c) - dcog989
+- guard empty parses and share change detection - (4d7e7a0) - dcog989
+- skip nightly prereleases when resolving releases - (ca11251) - dcog989
+- parse README option definitions and types accurately - (aaf2aa7) - dcog989
+#### Refactoring
+- tighten variant and option data model - (0c511cc) - dcog989
+#### Miscellaneous Chores
+- (**deploy**) schedule updates every 12 hours - (ba297d1) - dcog989
+- (**deps**) bump the actions group with 2 updates - (c1938d1) - dependabot[bot]
+- updates - (1968e42) - dcog989
+
+- - -
+
 ## v0.6.11 - 2026-12-20
 #### Bug Fixes
 - (**types**) add ts-content-mapper for TypeScript 7 svelte-check - (f3c3526) - dcog989
