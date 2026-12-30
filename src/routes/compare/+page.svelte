@@ -45,13 +45,7 @@ function optionFor(variantId: string, name: string) {
   <span class="px-2">→</span>
   <span class="font-bold text-neutral-900 dark:text-neutral-100">Compare</span>
 </nav>
-<p class="mb-4 text-sm text-neutral-600 dark:text-neutral-400">
-  All {data.allNames.length} environment variables across variants.
-  <span class="text-amber-600 dark:text-amber-400">Amber highlights</span>
-  indicate a unique env var for that Proton variant.
-</p>
-
-<div class="mb-4">
+<div class="mb-4 flex items-center gap-4">
   <input
     type="search"
     bind:value={query}
@@ -59,7 +53,13 @@ function optionFor(variantId: string, name: string) {
     aria-label="Filter variables by name"
     class="w-72 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-sky-500 dark:border-neutral-700 dark:bg-neutral-900"
   >
+  <p class="text-sm text-neutral-600 dark:text-neutral-400">{filteredNames.length} environment variables listed</p>
 </div>
+
+<p class="mb-4 text-sm text-neutral-600 dark:text-neutral-400">
+  <span class="text-amber-600 dark:text-amber-400">Amber highlights</span>
+  indicate a unique env var for that Proton variant.
+</p>
 
 <div class="overflow-x-auto">
   <table class="w-full border-collapse text-sm">
