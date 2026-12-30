@@ -18,7 +18,12 @@ function initialSelected() {
 
 let selected = $state(initialSelected());
 
+const allSelected = $derived(data.registry.length > 0 && data.registry.every((r) => selected.has(r.id)));
 const selectedIds = $derived([...selected]);
+
+function toggleAll() {
+  selected = allSelected ? new Set() : initialSelected();
+}
 const compareHref = $derived(
   selectedIds.length ? `${resolve("compare")}?ids=${selectedIds.join(",")}` : resolve("compare"),
 );
@@ -26,7 +31,16 @@ const compareHref = $derived(
 
 <svelte:head><title>Proton Variants</title></svelte:head>
 
-<p class="mb-4 text-sm text-neutral-600 dark:text-neutral-400">Click to view or compare the following…</p>
+<div class="mb-4 flex items-center justify-between gap-4">
+  <p class="text-sm text-neutral-600 dark:text-neutral-400">Click to view or compare the following…</p>
+  <button
+    type="button"
+    onclick={toggleAll}
+    class="rounded border border-neutral-300 px-2 py-1 text-xs text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
+  >
+    {allSelected ? "Select none" : "Select all"}
+  </button>
+</div>
 
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {#each data.registry as ref (ref.id)}
