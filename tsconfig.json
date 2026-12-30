@@ -6,5 +6,5 @@
     "strict": true,
     "sourceMap": true
   },
-  "include": ["src/**/*.js", "src/**/*.ts", "src/**/*.svelte", "vite.config.ts"]
+  "include": ["src/**/*.js", "src/**/*.ts", "src/**/*.svelte", "scripts/**/*.ts", "vite.config.ts"]
 }

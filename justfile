@@ -16,7 +16,7 @@
 import? 'format.just'
 
 #----------------------------------------------------------------------
-# Verify the repo: lint, format check, types, build and workflows.
+# Verify the repo: tests, lint, format check, types, build and workflows.
 default: check
 
 #----------------------------------------------------------------------
@@ -34,7 +34,7 @@ changelog at:
 check:
     #!/bin/sh
     [ -d node_modules ] || { echo "dependencies are not installed: run 'just init'" >&2; exit 1; }
-    just check-release workflows
+    just test check-release workflows
 
 #----------------------------------------------------------------------
 # Lint, format check, types and build.
@@ -114,7 +114,7 @@ format: format-config
 #----------------------------------------------------------------------
 # Fail if anything needs formatting.
 format-check: format-config-check
-    bunx biome format .
+    bunx biome check --linter-enabled=false .
 
 #----------------------------------------------------------------------
 # Biome over a file list, as the pre-commit hook passes it.
@@ -153,9 +153,9 @@ scrape:
     bun run scrape
 
 #----------------------------------------------------------------------
-# Regenerate the SvelteKit types before a check.
-sync:
-    bunx svelte-kit sync
+# Run the test suite.
+test:
+    bun run test
 
 #----------------------------------------------------------------------
 # Refresh dependencies to their latest allowed versions.

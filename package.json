@@ -15,6 +15,7 @@
     "prepare": "svelte-kit sync",
     "preview": "vite preview",
     "scrape": "bun run scripts/scrape.ts",
+    "test": "bun test",
     "update": "bun update --latest"
   },
   "devDependencies": {

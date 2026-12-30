@@ -21,10 +21,10 @@ async function main() {
     const { tagChanged, dateChanged } = compareRelease(release, stored);
     const readmeChanged = readme.changed && optionsDiffer(options, stored);
 
-    if (tagChanged) {
+    if (release && tagChanged) {
       updated.push(ref.id);
       console.log(`[new] ${ref.id}: ${stored?.release ?? "(none)"} -> ${release.tag}`);
-    } else if (dateChanged) {
+    } else if (release && dateChanged) {
       updated.push(ref.id);
       console.log(`[date] ${ref.id}: ${release.tag} (${release.publishedAt})`);
     } else if (readmeChanged) {
