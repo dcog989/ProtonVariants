@@ -25,8 +25,12 @@ const visibleVariants = $derived.by(() => {
 const variantById = $derived(new Map(visibleVariants.map((v) => [v.id, v])));
 const displayName = (id: string) => data.registry.find((r) => r.id === id)?.displayName ?? id;
 
+const visibleNames = $derived(new Set(visibleVariants.flatMap((v) => v.options.map((o) => o.name))));
+
 const filteredNames = $derived(
-  data.allNames.filter((name) => !query || name.toLowerCase().includes(query.toLowerCase())),
+  data.allNames.filter(
+    (name) => visibleNames.has(name) && (!query || name.toLowerCase().includes(query.toLowerCase())),
+  ),
 );
 
 function optionFor(variantId: string, name: string) {
@@ -52,6 +56,7 @@ function optionFor(variantId: string, name: string) {
     type="search"
     bind:value={query}
     placeholder="Filter by variable name…"
+    aria-label="Filter variables by name"
     class="w-72 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-sky-500 dark:border-neutral-700 dark:bg-neutral-900"
   >
 </div>
