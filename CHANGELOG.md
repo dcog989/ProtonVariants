@@ -3,6 +3,15 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.7.1 - 2026-12-31
+#### Bug Fixes
+- (**ci**) install just in the check-releases job - (39b3d36) - dcog989
+#### Miscellaneous Chores
+- (**deps**) bump taiki-e/install-action - (81f6966) - dependabot[bot]
+- updates - (e99b7fb) - dcog989
+
+- - -
+
 ## v0.7.0 - 2026-12-30
 #### Features
 - (**compare**) persist filters in URL and add variable anchors - (1b17e31) - dcog989
