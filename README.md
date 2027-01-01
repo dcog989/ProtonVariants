@@ -12,10 +12,10 @@ The Proton variants are compiled from [CachyOS Gaming Wiki](https://wiki.cachyos
 
 - <https://dawn.wine/dawn-winery/dwproton>
 - <https://github.com/CachyOS/proton-cachyos>
-- <https://github.com/Etaash-mathamsetty/Proton>
+- <https://github.com/BananaWorks07/Proton>
 - <https://github.com/GloriousEggroll/proton-ge-custom>
 - <https://github.com/nanomatters/proton-salkim>
-- <https://github.com/SpookySkeletons/proton-ge-rtsp>
+- <https://github.com/SpookySkeletons/proton-rtsp>
 - <https://github.com/ValveSoftware/Proton>
 
 ## Features
