@@ -3,6 +3,16 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.8.0 - 2027-01-01
+#### Features
+- flag moved variant repositories in release check - (1fec80a) - dcog989
+#### Bug Fixes
+- update moved and renamed variant repository URLs - (1142f51) - dcog989
+#### Documentation
+- update moved/renamed repository links - (70a5282) - Augus1217
+
+- - -
+
 ## v0.7.1 - 2026-12-31
 #### Bug Fixes
 - (**ci**) install just in the check-releases job - (39b3d36) - dcog989
